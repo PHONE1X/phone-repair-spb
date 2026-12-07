@@ -182,13 +182,9 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="card" id="zayavka">
       <h3>Записаться на ремонт</h3>
       <p class="sub">Перезвоню в течение 15 минут (пн–сб 12:00–20:00)</p>
-      <form action="https://formsubmit.co/31c86593449f0321cdfbf691aa93c26f" method="POST" id="leadform">
-        <input type="hidden" name="_subject" value="Заявка с лендинга: РЕМОНТ ТЕЛЕФОНОВ (Бестужевская 10)">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://phone1x.github.io/phone-repair-spb/thanks.html">
-        <input type="hidden" name="Проект" value="Ремонт телефонов — Мобильный техсервис">
-        <input type="text" name="_honey" style="display:none">
+      <form action="https://formcarry.com/s/qc9pbGXCuoj" method="POST" id="leadform">
+        <input type="hidden" name="Проект" value="Ремонт телефонов — Мобильный техсервис, Бестужевская 10">
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
         <div class="field">
           <label for="t">Телефон</label>
           <input id="t" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="[^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9].*" title="Введите номер целиком: 10–12 цифр" required autocomplete="tel" inputmode="tel">
@@ -392,22 +388,23 @@ document.addEventListener("submit",function(e){
   var ok=function(){if(done)return;done=true;clearTimeout(slow);clearTimeout(limit);clearTimeout(backupTimer);location.href="thanks.html";};
   var fd=new FormData(f);
   var lid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  fd.append("lid",lid);
+  var payload={_lid:lid};
+  fd.forEach(function(v,k){payload[k]=v;});
   var backupStarted=false,mainFailed=false,backupFailed=false;
   var bothFailed=function(){if(mainFailed&&backupFailed)fail();};
   var backup=function(){
     if(backupStarted||done)return;backupStarted=true;
-    var data={access_key:"9bc6a6e0-b199-4059-8c6d-c00255a810b6",subject:(fd.get("_subject")||"Заявка")+" [запасной канал]",from_name:"tel — Мобильный техсервис",botcheck:""};
-    fd.forEach(function(v,k){if(k.charAt(0)!=="_")data[k]=v;});
+    var data={access_key:"9bc6a6e0-b199-4059-8c6d-c00255a810b6",subject:"Заявка с лендинга: РЕМОНТ ТЕЛЕФОНОВ [запасной канал]",from_name:"tel — Мобильный техсервис",botcheck:"",_lid:lid};
+    Object.keys(payload).forEach(function(k){if(k!=="_gotcha")data[k]=payload[k];});
     fetch("https://api.web3forms.com/submit",{method:"POST",body:JSON.stringify(data),headers:{"Content-Type":"application/json",Accept:"application/json"}})
       .then(function(r){return r.json();})
       .then(function(j){if(j&&j.success)ok();else{backupFailed=true;bothFailed();}})
       .catch(function(){backupFailed=true;bothFailed();});
   };
   var backupTimer=setTimeout(backup,15000);
-  fetch(f.action.replace("formsubmit.co/","formsubmit.co/ajax/"),{method:"POST",body:new URLSearchParams(fd),headers:{Accept:"application/json"}})
+  fetch("https://formcarry.com/s/qc9pbGXCuoj",{method:"POST",body:JSON.stringify(payload),headers:{"Content-Type":"application/json",Accept:"application/json"}})
     .then(function(r){return r.json();})
-    .then(function(j){if(String(j&&j.success)==="true")return ok();mainFailed=true;backup();bothFailed();})
+    .then(function(j){if(j&&(j.status==="success"||j.code===200))return ok();mainFailed=true;backup();bothFailed();})
     .catch(function(){mainFailed=true;backup();bothFailed();});
 },true);
 // клики по телефону — событие для Метрики
