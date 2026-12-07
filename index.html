@@ -78,6 +78,7 @@ section{padding:52px 0;border-top:1px solid var(--line)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:14px}
 .svc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
 .svc .ico{font-size:22px;margin-bottom:8px;display:block}
+.svc-photo img{display:block;width:100%;height:135px;object-fit:cover;border-radius:9px;margin-bottom:11px}
 .svc p{color:var(--muted);font-size:14.5px;margin-top:5px}
 
 .price{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
@@ -120,6 +121,10 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 .float{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b0f14;border-top:1px solid var(--line);display:none;box-shadow:0 -10px 24px rgba(0,0,0,.35)}
 .float .btn{flex:1;padding:13px 8px;font-size:14.5px;min-width:0}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.gal figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0d131b}
+.gal img{display:block;width:100%;height:210px;object-fit:cover}
+.gal figcaption{padding:9px 12px;font-size:13px;color:var(--muted);line-height:1.45}
 .shop{margin:16px 0 20px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0d131b}
 .shop img{display:block;width:100%;height:auto}
 .shop figcaption{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
@@ -211,6 +216,18 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p class="lead-c">Телефоны и смартфоны всех популярных марок — от замены стекла до восстановления после воды.</p>
     </div>
     <div class="cards">
+      <div class="svc svc-photo">
+        <img src="photos/cracked-screen.jpg" alt="Разбитый экран телефона" loading="lazy">
+        <h3>Разбит экран</h3><p>Трещины, «паутина», не работает сенсор. Меняю дисплей или только стекло — что дешевле.</p>
+      </div>
+      <div class="svc svc-photo">
+        <img src="photos/disassembled.jpg" alt="Разборка смартфона для диагностики" loading="lazy">
+        <h3>Не включается</h3><p>Не реагирует на кнопку, не заряжается, выключился и молчит — диагностика платы.</p>
+      </div>
+      <div class="svc svc-photo">
+        <img src="photos/workbench.jpg" alt="Рабочее место мастера" loading="lazy">
+        <h3>Утопили телефон</h3><p>Вода, чай, кофе, дождь. Полная разборка и ультразвуковая чистка платы.</p>
+      </div>
       <div class="svc"><span class="ico">🖥️</span><h3>Разбит экран</h3><p>Трещины, «паутина», не работает сенсор, полосы и пятна на дисплее. Меняю дисплей или только стекло — что дешевле в вашем случае.</p></div>
       <div class="svc"><span class="ico">🔋</span><h3>Быстро садится батарея</h3><p>Телефон не доживает до вечера, выключается на холоде, вздулся аккумулятор. Замена за 30–40 минут.</p></div>
       <div class="svc"><span class="ico">🔌</span><h3>Не заряжается</h3><p>Расшатался разъём, «то заряжается, то нет», греется при зарядке. Меняю разъём зарядки.</p></div>
@@ -299,6 +316,23 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
+
+<section id="raboty">
+  <div class="wrap">
+    <div class="center">
+      <h2>Как проходит ремонт</h2>
+      <p class="lead-c">Разбираем, находим причину, меняем деталь и проверяем вместе с вами. Ниже — что происходит на рабочем столе.</p>
+    </div>
+    <div class="gal">
+      <figure><img src="photos/cracked-screen.jpg" alt="Разбитый экран телефона — типичная поломка" loading="lazy"><figcaption>Разбит экран — частая причина обращения. Меняем стекло или дисплей</figcaption></figure>
+      <figure><img src="photos/work-hands.jpg" alt="Мастер разбирает смартфон" loading="lazy"><figcaption>Аккуратно разбираем: винты по размеру, шлейфы не рвём</figcaption></figure>
+      <figure><img src="photos/disassembled.jpg" alt="Разобранный смартфон, плата и инструмент" loading="lazy"><figcaption>Диагностика платы — ищем причину, а не меняем наугад</figcaption></figure>
+      <figure><img src="photos/master-work.jpg" alt="Ремонт телефона с инструментом" loading="lazy"><figcaption>Работаем при вас: большинство операций — 30–90 минут</figcaption></figure>
+      <figure><img src="photos/workbench.jpg" alt="Рабочее место: паяльная станция, мультиметр, инструмент" loading="lazy"><figcaption>Своё рабочее место: паяльная станция, мультиметр, микроскоп</figcaption></figure>
+      <figure><img src="photos/tools.jpg" alt="Набор прецизионных отвёрток для телефонов" loading="lazy"><figcaption>Прецизионный инструмент под каждый винт, без «поддевания ножом»</figcaption></figure>
+    </div>
+  </div>
+</section>
 <section>
   <div class="wrap">
     <div class="center"><h2>Мастерская</h2></div>
