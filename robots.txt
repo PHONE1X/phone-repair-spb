@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /thanks.html
-Sitemap: https://tel.remont-spb-master.ru/sitemap.xml
+Sitemap: https://phone1x.github.io/phone-repair-spb/sitemap.xml
