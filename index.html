@@ -11,6 +11,18 @@
 <meta property="og:description" content="Замена экрана, аккумулятора, разъёма зарядки, чистка после воды. Бесплатная диагностика, рейтинг 4,7 на Яндекс Картах.">
 <meta property="og:locale" content="ru_RU">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f14'/%3E%3Ctext y='72' x='50' font-size='52' text-anchor='middle' fill='%233ea6ff'%3E%F0%9F%93%B1%3C/text%3E%3C/svg%3E">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+window.__mid = 60342913;
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+ym(60342913, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/60342913" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 <style>
 :root{
   --bg:#0b0f14;--panel:#121922;--line:#1e2a38;--text:#e8eef7;--muted:#8fa2b8;
@@ -330,5 +342,70 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <a class="btn ghost" href="#zayavka">Заявка</a>
 </div>
 
+<div id="slowbox" style="display:none"></div>
+<style>
+#slowbox.on{position:fixed;inset:0;z-index:90;background:rgba(5,8,12,.72);display:grid!important;place-items:center;padding:18px}
+#slowbox .slowcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 22px;max-width:420px;text-align:center}
+#slowbox p{color:var(--muted);margin:10px 0 16px;line-height:1.55}
+#slowbox .btn{width:100%}
+</style>
+
+<script>
+// Форма: номер проверяется до отправки
+function telDigits(s){return String(s||"").replace(/\D/g,"");}
+function telOk(s){var d=telDigits(s);return d.length>=10&&d.length<=12;}
+function telCheck(el){el.setCustomValidity(telOk(el.value)?"":"Без телефона заявку не примем: укажите номер целиком, например +7 921 123-45-67");}
+document.addEventListener("input",function(e){if(e.target&&e.target.type==="tel")telCheck(e.target);},true);
+document.querySelectorAll('input[type="tel"]').forEach(function(el){
+  el.setAttribute("inputmode","tel");el.setAttribute("autocomplete","tel");
+  el.addEventListener("invalid",function(){telCheck(el);});
+});
+function slowBox(title,text){
+  var d=document.getElementById("slowbox");
+  d.className="on";
+  d.innerHTML='<div class="slowcard"><b>'+title+'</b><p>'+text+'</p><a class="btn main" href="tel:+79111164224">📞 +7 911 116-42-24</a></div>';
+}
+document.addEventListener("submit",function(e){
+  var f=e.target,b=f.querySelector('button[type="submit"]');
+  var tel=f.querySelector('input[type="tel"]');
+  if(tel){telCheck(tel);if(!telOk(tel.value)){e.preventDefault();if(tel.reportValidity())tel.reportValidity();else alert("Укажите номер телефона целиком.");tel.focus();return;}}
+  if(!window.fetch||!window.URLSearchParams||!window.FormData)return;
+  e.preventDefault();
+  if(f.dataset.sent)return;
+  f.dataset.sent="1";
+  if(b){b.disabled=true;b.textContent="Отправляю…";}
+  var done=false;
+  var slow=setTimeout(function(){if(!done)slowBox("⏳ Отправляем заявку…","Сервер отвечает дольше обычного, это может занять до минуты. Не закрывайте страницу — или позвоните прямо сейчас:");},4000);
+  var fail=function(){if(done)return;done=true;clearTimeout(slow);
+    slowBox("Не получилось отправить заявку","Пожалуйста, позвоните — отвечу сам:");
+    if(b){b.disabled=false;b.textContent="Перезвоните мне";}f.dataset.sent="";};
+  var limit=setTimeout(fail,150000);
+  var ok=function(){if(done)return;done=true;clearTimeout(slow);clearTimeout(limit);clearTimeout(backupTimer);location.href="thanks.html";};
+  var fd=new FormData(f);
+  var lid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  fd.append("lid",lid);
+  var backupStarted=false,mainFailed=false,backupFailed=false;
+  var bothFailed=function(){if(mainFailed&&backupFailed)fail();};
+  var backup=function(){
+    if(backupStarted||done)return;backupStarted=true;
+    var data={access_key:"9bc6a6e0-b199-4059-8c6d-c00255a810b6",subject:(fd.get("_subject")||"Заявка")+" [запасной канал]",from_name:"tel — Мобильный техсервис",botcheck:""};
+    fd.forEach(function(v,k){if(k.charAt(0)!=="_")data[k]=v;});
+    fetch("https://api.web3forms.com/submit",{method:"POST",body:JSON.stringify(data),headers:{"Content-Type":"application/json",Accept:"application/json"}})
+      .then(function(r){return r.json();})
+      .then(function(j){if(j&&j.success)ok();else{backupFailed=true;bothFailed();}})
+      .catch(function(){backupFailed=true;bothFailed();});
+  };
+  var backupTimer=setTimeout(backup,15000);
+  fetch(f.action.replace("formsubmit.co/","formsubmit.co/ajax/"),{method:"POST",body:new URLSearchParams(fd),headers:{Accept:"application/json"}})
+    .then(function(r){return r.json();})
+    .then(function(j){if(String(j&&j.success)==="true")return ok();mainFailed=true;backup();bothFailed();})
+    .catch(function(){mainFailed=true;backup();bothFailed();});
+},true);
+// клики по телефону — событие для Метрики
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="tel:"]');
+  if(a&&window.ym&&window.__mid)ym(window.__mid,"reachGoal","phone_click");
+},true);
+</script>
 </body>
 </html>
